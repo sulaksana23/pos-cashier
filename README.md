@@ -2,7 +2,7 @@
 
 English | [Bahasa Indonesia](README.id.md)
 
-[![License](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE) ![Flutter](https://img.shields.io/badge/Flutter-Android-02569b?logo=flutter&logoColor=white)
+[![CI](https://github.com/sulaksana23/pos-cashier/actions/workflows/ci.yml/badge.svg)](https://github.com/sulaksana23/pos-cashier/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE) ![Flutter](https://img.shields.io/badge/Flutter-Android-02569b?logo=flutter&logoColor=white)
 
 An Android cashier app for the [POS server](https://github.com/sulaksana23/pos). It keeps selling when the connection drops, then sends the sales once the server is back. The interface is in Indonesian.
 

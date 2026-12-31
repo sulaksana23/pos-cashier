@@ -1,0 +1,3 @@
+# Downloaded browser support files, not part of the app's own code
+web/sqflite_sw.js linguist-vendored
+web/sqlite3.wasm binary linguist-vendored

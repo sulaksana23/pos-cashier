@@ -2,7 +2,7 @@
 
 [English](README.md) | Bahasa Indonesia
 
-[![License](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE) ![Flutter](https://img.shields.io/badge/Flutter-Android-02569b?logo=flutter&logoColor=white)
+[![CI](https://github.com/sulaksana23/pos-cashier/actions/workflows/ci.yml/badge.svg)](https://github.com/sulaksana23/pos-cashier/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE) ![Flutter](https://img.shields.io/badge/Flutter-Android-02569b?logo=flutter&logoColor=white)
 
 Aplikasi kasir Android untuk server [POS](https://github.com/sulaksana23/pos). Tetap bisa berjualan tanpa koneksi, lalu mengirim penjualan saat server terhubung lagi.
 

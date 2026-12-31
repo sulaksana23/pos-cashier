@@ -1,17 +1,46 @@
 # POS Kasir
 
-Aplikasi kasir Android untuk server [POS](https://github.com/sulaksana23/pos). Tetap bisa berjualan tanpa koneksi, lalu mengirim penjualan saat server terhubung lagi.
+English | [Bahasa Indonesia](README.id.md)
 
-## Menjalankan
+[![License](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE) ![Flutter](https://img.shields.io/badge/Flutter-Android-02569b?logo=flutter&logoColor=white)
+
+An Android cashier app for the [POS server](https://github.com/sulaksana23/pos). It keeps selling when the connection drops, then sends the sales once the server is back. The interface is in Indonesian.
+
+![Four screens: picking items, choosing options, taking payment, and a receipt saved while offline](docs/screens.png)
+
+Screenshots use sample data.
+
+## Features
+
+- **Sell from a phone:** product grid or list, search, barcode entry, options, notes and discounts
+- **Payments:** cash with change worked out, QRIS, bank transfer and card
+- **Offline sales:** saved on the phone and sent automatically, with each sale recorded only once
+- **Shifts:** open and close the cash drawer from the phone
+- **Receipts:** share a receipt after each sale
+
+## Quick start
+
+You need Flutter and a running [POS server](https://github.com/sulaksana23/pos#quick-start) that includes the phone API.
 
 ```shell
+git clone https://github.com/sulaksana23/pos-kasir.git
+cd pos-kasir
 flutter pub get
 flutter run
 ```
 
-Di layar masuk, isi alamat server (misalnya `192.168.1.10:8003`), email, dan password akun kasir. HP dan server harus berada di Wi-Fi yang sama, kecuali server punya alamat `https://`. Server perlu versi yang memiliki `/api/catalog` dan migrasinya sudah dijalankan.
+On the sign-in screen, enter the server address (such as `192.168.1.10:8003`) and a cashier's email and password. The phone and server must be on the same Wi-Fi unless the server has an `https://` address.
 
-## Tes dan APK
+## How offline sales work
+
+1. Every sale is saved in SQLite on the phone with a random `client_id`, then sent to the server.
+2. If the server doesn't answer, the sale waits in a queue and its receipt gets a temporary `OFF-` number.
+3. The queue is retried every 30 seconds while the app is open. The `client_id` lets the server record each sale only once.
+4. A sale the server rejects stays in the unsent list with the reason, to retry or delete.
+
+The server accepts offline sale dates up to 7 days back. Older sales are recorded as 7 days ago.
+
+## Tests and builds
 
 ```shell
 flutter analyze
@@ -19,37 +48,19 @@ flutter test
 flutter build apk --release --split-per-abi --target-platform android-arm64
 ```
 
-APK ada di `build/app/outputs/flutter-apk/`. APK rilis masih ditandatangani dengan kunci debug; buat [kunci sendiri](https://docs.flutter.dev/deployment/android#sign-the-app) sebelum dibagikan atau diunggah ke Play Store.
+Release builds are still signed with the debug key. [Create your own key](https://docs.flutter.dev/deployment/android#sign-the-app) before sharing an APK or publishing to the Play Store, and keep it out of the repository.
 
-`test_server/` menguji aplikasi dengan server sungguhan di `127.0.0.1:8013`. Pakai database kosong sekali pakai dengan akun `uji@example.com` / `password123`, satu produk seharga 10.150, pajak 11%, dan pembulatan 500. Tes ini mencatat penjualan, jadi jangan arahkan ke database toko.
+## Project structure
 
-## Laptop dengan RAM kecil
+| Path | What it holds |
+| --- | --- |
+| `lib/app_state.dart` | Basket, queue and syncing |
+| `lib/data/` | Server API, local storage and data types |
+| `lib/logic/` | Totals, money and receipts |
+| `lib/screens/`, `lib/widgets/` | Interface |
+| `test/` | Tests that run without a server |
+| `test_server/` | Tests against a real server with a throwaway database |
 
-- Pakai HP asli lewat kabel USB (`flutter run`), bukan emulator. Emulator memakan 2–4 GB RAM.
-- Gradle dibatasi 2 GB di `android/gradle.properties`. Kalau build gagal karena kehabisan memori, naikkan `-Xmx2g` menjadi `-Xmx3g`.
-- `./gradlew --stop` di folder `android` mengosongkan RAM setelah build.
+## License
 
-## Cara kerja penjualan offline
-
-1. Setiap penjualan disimpan dulu di SQLite HP dengan `client_id` acak, lalu dikirim ke server.
-2. Kalau server tidak menjawab, penjualan masuk antrean dan struk memakai nomor sementara `OFF-…`.
-3. Antrean dikirim ulang setiap 30 detik selama aplikasi terbuka. `client_id` membuat server mencatatnya satu kali saja.
-4. Penjualan yang ditolak server tetap ada di daftar Belum terkirim (lewat Akun) beserta alasannya, untuk dikirim ulang atau dihapus.
-
-Server hanya menerima tanggal penjualan offline sampai 7 hari ke belakang; yang lebih lama dicatat dengan tanggal 7 hari lalu.
-
-## Struktur
-
-- `lib/logic/cart.dart`: hitungan total. Harus sama dengan `src/actions/sales.rs` di server.
-- `lib/app_state.dart`: keranjang, antrean, dan sinkronisasi.
-- `lib/data/`: API, penyimpanan lokal, dan bentuk data.
-- `lib/screens/`, `lib/widgets/`: tampilan.
-
-## Mencoba di browser
-
-```shell
-flutter build web --release -t lib/main_web.dart --no-web-resources-cdn
-python3 tool/web_preview.py
-```
-
-Buka `http://localhost:8006/hp` untuk tampilan seukuran HP. Server POS harus jalan di port 8003. Versi ini hanya untuk mencoba; data offline-nya disimpan di browser.
+[MIT](LICENSE), © 2026 Bali Tech Solution.

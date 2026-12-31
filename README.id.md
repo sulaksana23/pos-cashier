@@ -1,4 +1,4 @@
-# POS Kasir
+# POS Cashier
 
 [English](README.md) | Bahasa Indonesia
 

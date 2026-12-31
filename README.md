@@ -1,4 +1,4 @@
-# POS Kasir
+# POS Cashier
 
 English | [Bahasa Indonesia](README.id.md)
 
@@ -23,8 +23,8 @@ Screenshots use sample data.
 You need Flutter and a running [POS server](https://github.com/sulaksana23/pos#quick-start) that includes the phone API.
 
 ```shell
-git clone https://github.com/sulaksana23/pos-kasir.git
-cd pos-kasir
+git clone https://github.com/sulaksana23/pos-cashier.git
+cd pos-cashier
 flutter pub get
 flutter run
 ```
